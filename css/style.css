@@ -1,0 +1,154 @@
+/* ============================================================================
+ * HiaceTrans v2.0 — Mobile-First Styles, Parallax Depth & GPU Background
+ * ============================================================================ */
+
+:root {
+  --scroll-y: 0px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  background-color: #f8fafc;
+}
+
+.tap-target {
+  min-height: 44px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------- ANIMATED GPU BACKGROUND ---------- */
+.bg-animated-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.08), transparent 45%),
+              radial-gradient(circle at 88% 20%, rgba(14, 165, 233, 0.07), transparent 42%),
+              linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(54px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.bg-orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -90px;
+  left: -80px;
+  background: linear-gradient(135deg, #99f6e4, #5eead4);
+  animation: orbFloat1 18s ease-in-out infinite alternate;
+}
+
+.bg-orb-2 {
+  width: 300px;
+  height: 300px;
+  top: 28%;
+  right: -100px;
+  background: linear-gradient(135deg, #bae6fd, #a7f3d0);
+  animation: orbFloat2 22s ease-in-out infinite alternate;
+}
+
+.bg-orb-3 {
+  width: 260px;
+  height: 260px;
+  bottom: -70px;
+  left: 20%;
+  background: linear-gradient(135deg, #fef3c7, #99f6e4);
+  animation: orbFloat3 25s ease-in-out infinite alternate;
+}
+
+/* Garis pola grid halus bergerak perlahan */
+.bg-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(15, 118, 110, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 85%);
+  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
+}
+
+@keyframes orbFloat1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, 30px, 0) scale(1.08); }
+}
+
+@keyframes orbFloat2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-35px, 45px, 0) scale(1.1); }
+}
+
+@keyframes orbFloat3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(30px, -35px, 0) scale(1.06); }
+}
+
+/* ---------- PARALLAX DEPTH LAYERS ---------- */
+.parallax-hero-media {
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.parallax-hero-img {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--scroll-y) * 0.14), 0) scale(1.06);
+  transition: transform 0.12s linear;
+}
+
+.parallax-hero-badge {
+  will-change: transform;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.05), 0);
+}
+
+.depth-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .depth-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -10px rgba(15, 118, 110, 0.15);
+  }
+}
+
+/* ---------- MICRO ANIMATIONS ---------- */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-slide {
+  animation: fadeSlide 0.24s ease-out;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35); }
+  50% { box-shadow: 0 10px 28px rgba(15, 118, 110, 0.55); }
+}
+
+.ai-fab-pulse {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+/* Hormati preferensi aksesibilitas jika user matikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb, .parallax-hero-img, .parallax-hero-badge, .bg-grid-pattern, .ai-fab-pulse {
+    animation: none !important;
+    transform: none !important;
+  }
+}

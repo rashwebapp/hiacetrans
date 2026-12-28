@@ -1,0 +1,18 @@
+{
+  "name": "HiaceTrans — Sewa Hiace & Supir",
+  "short_name": "HiaceTrans",
+  "description": "Cek jadwal real-time, hitung estimasi DP, nota QR, dan asisten AI sewa Hiace dengan supir.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
