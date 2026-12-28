@@ -1976,9 +1976,22 @@ ${billLink}
   }
 
   // ---------- MODE SWITCHING & ADMIN PIN ----------
+  async function enterAdminMode_() {
+    switchMode('admin');
+    await syncAdminDashboard();
+    const aiPanel = document.getElementById('panel-ai-setup');
+    if (window.AiSetup && aiPanel) {
+      window.AiSetup.pasang(aiPanel, {
+        api: (aksi, data) => API.call(aksi, data, { pin: ui.adminPin }),
+        toast: showToast,
+        saatBerubah: () => syncFromServer()
+      });
+    }
+  }
+
   function openAdminPinModal() {
     if (ui.adminPin) {
-      switchMode('admin');
+      enterAdminMode_();
       return;
     }
     openModal(`
@@ -2009,15 +2022,7 @@ ${billLink}
       ui.adminPin = pin;
       sessionStorage.setItem('hiacetrans_admin_pin', pin);
       closeModal();
-      switchMode('admin');
-      await syncAdminDashboard();
-      if (window.AiSetup) {
-        window.AiSetup.pasang(document.getElementById('panel-ai-setup'), {
-          api: (aksi, data) => API.call(aksi, data, { pin: ui.adminPin }),
-          toast: showToast,
-          saatBerubah: () => syncFromServer()
-        });
-      }
+      await enterAdminMode_();
     });
   }
 
