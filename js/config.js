@@ -7,7 +7,7 @@ window.HIACETRANS_CONFIG = {
   APP_NAME: 'HiaceTrans',
   GAS_URL: 'https://script.google.com/macros/s/AKfycbxvP-MElzCnLXCxxAAfASyduXOGtzx7luad1CahAQJZ3e245oH4EV8Jd3cUkNVyLFUETg/exec',
   DEFAULT_WA: '6287865505110',
-  STORAGE_KEY: 'hiacetrans_v2_state',
+  STORAGE_KEY: 'hiacetrans_v3_clean',
   SWR_PREFIX: 'hiacetrans_swr_',
   AI_SESSION_KEY: 'hiacetrans_ai_session_count'
 };

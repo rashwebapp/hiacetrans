@@ -86,96 +86,13 @@
       }
     ],
     drivers: [
-      { id: 'D-001', nama: 'Atho (Owner & Supir)', wa: '6287865505110', status: 'Siap' },
-      { id: 'D-002', nama: 'Mas Wahyu', wa: '6285712345678', status: 'Siap' }
+      { id: 'D-001', nama: 'Atho (Owner & Supir)', wa: '6287865505110', status: 'Siap' }
     ],
-    bookings: [
-      {
-        kode: 'BK-DEMO-01',
-        idUnit: 'U-001',
-        nama: 'Dewi Lestari',
-        wa: '6281311223344',
-        rute: 'Antar Kota',
-        tglMulai: addDaysIso(_t0, 2),
-        tglSelesai: addDaysIso(_t0, 3),
-        hari: 2,
-        jemput: 'Sentul City, Bogor',
-        tujuan: 'Lembang, Bandung',
-        totalSewa: 3000000,
-        dp: 900000,
-        buktiDpUrl: '',
-        overtimeJam: 0,
-        biayaOvertime: 0,
-        biayaTambahan: 0,
-        status: 'DP Masuk',
-        idSupir: 'D-001',
-        statusKendaraan: 'Belum Jalan',
-        jamJalan: '',
-        jamKembali: '',
-        catatanPulang: '',
-        catatan: 'Jemput jam 06.30 pagi'
-      },
-      {
-        kode: 'BK-DEMO-02',
-        idUnit: 'U-001',
-        nama: 'Rama Pratama',
-        wa: '6285699887766',
-        rute: 'Dalam Kota',
-        tglMulai: addDaysIso(_t0, 6),
-        tglSelesai: addDaysIso(_t0, 6),
-        hari: 1,
-        jemput: 'Cibinong City Mall',
-        tujuan: 'City Tour Bogor',
-        totalSewa: 1300000,
-        dp: 390000,
-        buktiDpUrl: '',
-        overtimeJam: 0,
-        biayaOvertime: 0,
-        biayaTambahan: 0,
-        status: 'Menunggu DP',
-        idSupir: '',
-        statusKendaraan: 'Belum Jalan',
-        jamJalan: '',
-        jamKembali: '',
-        catatanPulang: '',
-        catatan: 'Acara keluarga 12 orang'
-      }
-    ],
-    services: [
-      {
-        id: 'SRV-001',
-        idUnit: 'U-001',
-        jenis: 'Ganti Oli & Cek Rem',
-        tglTerakhir: addDaysIso(_t0, -30),
-        jatuhTempoTgl: addDaysIso(_t0, 15),
-        jatuhTempoKm: 45000,
-        biaya: 650000,
-        bengkel: 'Auto2000 Bogor',
-        status: 'Terjadwal',
-        catatan: 'Pakai oli diesel sintetis'
-      },
-      {
-        id: 'SRV-002',
-        idUnit: 'U-001',
-        jenis: 'Pajak Tahunan STNK',
-        tglTerakhir: addDaysIso(_t0, -320),
-        jatuhTempoTgl: addDaysIso(_t0, 45),
-        jatuhTempoKm: 0,
-        biaya: 3200000,
-        bengkel: 'Samsat Cibinong',
-        status: 'Terjadwal',
-        catatan: ''
-      }
-    ],
+    bookings: [],
+    services: [],
     logs: [],
-    cashflow: [
-      { id: 'K-001', tanggal: _t0, idUnit: 'U-001', kodeBooking: 'BK-DEMO-01', jenis: 'Pemasukan', kategori: 'DP Booking', nominal: 900000, ket: 'DP BK-DEMO-01 (Dewi Lestari)' },
-      { id: 'K-002', tanggal: addDaysIso(_t0, -4), idUnit: 'U-001', kodeBooking: '', jenis: 'Pengeluaran', kategori: 'Servis & Oli', nominal: 650000, ket: 'Ganti oli & cek rem Hiace' }
-    ],
-    crm: [
-      { id: 'KTK-001', nama: 'Dewi Lestari', wa: '6281311223344', segmen: 'Penyewa', jumlahPesan: 1, terakhir: _t0 },
-      { id: 'KTK-002', nama: 'Rama Pratama', wa: '6285699887766', segmen: 'Penyewa', jumlahPesan: 1, terakhir: _t0 }
-    ],
+    cashflow: [],
+    crm: [],
     lockedRanges: []
   };
 
@@ -1098,6 +1015,178 @@
           struk_tol_parkir_url: strukUrl
         }, { pin: ui.adminPin });
       }
+    });
+  }
+
+  function openQrPosterModal() {
+    const defaultUrl = (window.location.origin && !window.location.origin.startsWith('file'))
+      ? window.location.origin + '/'
+      : 'https://hiacetrans.vercel.app/';
+
+    openModal(`
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <div class="text-xs font-semibold text-teal-700 uppercase">Materi Cetak A4 / A5</div>
+          <h3 class="text-lg font-extrabold text-slate-900">Poster Siap Cetak QR Booking</h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Link Tujuan QR Code</label>
+          <div class="flex gap-2">
+            <input id="poster-target-url" type="url" value="${esc(defaultUrl)}" class="tap-target flex-1 rounded-xl border border-slate-300 px-3 text-xs font-mono" />
+            <button id="btn-poster-refresh" type="button" class="px-3 rounded-xl bg-teal-700 text-white text-xs font-bold">Perbarui</button>
+          </div>
+        </div>
+        <div id="poster-qr-src" class="hidden"></div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-100 p-3 flex justify-center">
+          <img id="poster-preview-img" alt="Preview Poster QR Booking" class="w-full max-w-[300px] h-auto rounded-xl shadow-md border bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-poster-download" type="button" class="tap-target rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i> Unduh Poster PNG
+          </button>
+          <button id="btn-poster-print" type="button" class="tap-target rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+          </button>
+        </div>
+      </div>
+    `);
+
+    let posterDataUrl = '';
+    const buildPoster = () => {
+      const targetUrl = document.getElementById('poster-target-url').value.trim() || defaultUrl;
+      renderQrInto('poster-qr-src', targetUrl, 360);
+      setTimeout(() => {
+        const unit = state.units[0] || { nama: 'Toyota Hiace Commuter', kapasitas: 14, tarifDalam: 1300000, tarifAntar: 1500000 };
+        const canvas = document.createElement('canvas');
+        canvas.width = 1240;
+        canvas.height = 1754; // A4 @ 150 DPI
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bg.addColorStop(0, '#0f766e');
+        bg.addColorStop(0.36, '#115e59');
+        bg.addColorStop(0.361, '#f8fafc');
+        bg.addColorStop(1, '#f1f5f9');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Decorative circles in header
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath(); ctx.arc(1120, 120, 220, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(110, 420, 160, 0, Math.PI * 2); ctx.fill();
+
+        // Brand Header
+        ctx.fillStyle = '#ccfbf1';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 28px Inter, Arial, sans-serif';
+        ctx.fillText('LAYANAN SEWA ARMADA & SUPIR PROFESIONAL', 620, 105);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 76px Inter, Arial, sans-serif';
+        ctx.fillText(state.settings.brandName || 'HiaceTrans', 620, 195);
+
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = 'bold 30px Inter, Arial, sans-serif';
+        ctx.fillText(`${unit.nama} (${unit.kapasitas} Kursi) • Bersih, Nyaman & Terpercaya`, 620, 250);
+
+        // Main White Poster Card
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+        ctx.shadowBlur = 35;
+        ctx.beginPath();
+        ctx.roundRect(90, 310, 1060, 1210, 44);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Big CTA Banner inside card
+        ctx.fillStyle = '#0f766e';
+        ctx.beginPath();
+        ctx.roundRect(150, 365, 940, 108, 28);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 46px Inter, Arial, sans-serif';
+        ctx.fillText('SCAN DI SINI UNTUK BOOKING', 620, 434);
+
+        // QR Frame
+        ctx.strokeStyle = '#14b8a6';
+        ctx.lineWidth = 8;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(350, 520, 540, 540, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        const qrSrc = document.getElementById('poster-qr-src');
+        const qrCanvas = qrSrc.querySelector('canvas');
+        const qrImg = qrSrc.querySelector('img');
+        try {
+          if (qrCanvas) ctx.drawImage(qrCanvas, 390, 560, 460, 460);
+          else if (qrImg && qrImg.complete) ctx.drawImage(qrImg, 390, 560, 460, 460);
+        } catch (e) {}
+
+        ctx.fillStyle = '#0f766e';
+        ctx.font = 'bold 26px monospace';
+        ctx.fillText(targetUrl.replace(/^https?:\/\//, ''), 620, 1110);
+
+        // Price Cards
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(150, 1155, 450, 165, 24); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(640, 1155, 450, 165, 24); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 24px Inter, Arial, sans-serif';
+        ctx.fillText('TARIF DALAM KOTA', 375, 1210);
+        ctx.fillText('TARIF ANTAR KOTA', 865, 1210);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '900 44px Inter, Arial, sans-serif';
+        ctx.fillText(rp(unit.tarifDalam) + '/hr', 375, 1272);
+        ctx.fillStyle = '#0f766e';
+        ctx.fillText(rp(unit.tarifAntar) + '/hr', 865, 1272);
+
+        // Feature Highlights
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 26px Inter, Arial, sans-serif';
+        ctx.fillText('✓ Cek Tanggal Kosong Real-Time   ✓ Hitung DP 30% Otomatis', 620, 1390);
+        ctx.fillText('✓ Nota Gambar Ber-QR Resmi   ✓ Tanya Jawab Asisten AI', 620, 1440);
+
+        // Bottom WA Strip
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.roundRect(90, 1560, 1060, 120, 30);
+        ctx.fill();
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = 'bold 24px Inter, Arial, sans-serif';
+        ctx.fillText('BUTUH KONSULTASI RUTE? HUBUNGI WHATSAPP ADMIN', 620, 1608);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 38px Inter, Arial, sans-serif';
+        ctx.fillText('+' + normalizeWa(state.settings.adminWa), 620, 1654);
+
+        posterDataUrl = canvas.toDataURL('image/png');
+        const imgEl = document.getElementById('poster-preview-img');
+        if (imgEl) imgEl.src = posterDataUrl;
+      }, 90);
+    };
+
+    buildPoster();
+    document.getElementById('btn-poster-refresh').addEventListener('click', buildPoster);
+    document.getElementById('btn-poster-download').addEventListener('click', () => {
+      if (!posterDataUrl) return;
+      downloadDataUrl(posterDataUrl, `Poster_QR_${(state.settings.brandName || 'HiaceTrans').replace(/\s+/g, '_')}.png`);
+      showToast('Poster QR siap cetak berhasil diunduh!');
+    });
+    document.getElementById('btn-poster-print').addEventListener('click', () => {
+      if (!posterDataUrl) return;
+      const w = window.open('', '_blank');
+      if (!w) return showToast('Izinkan pop-up untuk mencetak poster', 'error');
+      w.document.write(`<html><head><title>Cetak Poster QR</title><style>body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#fff;}img{max-width:100%;max-height:100vh;}</style></head><body><img src="${posterDataUrl}" onload="window.print()"/></body></html>`);
+      w.document.close();
     });
   }
 
@@ -2026,6 +2115,7 @@ ${billLink}
   });
 
   document.getElementById('btn-open-add-unit').addEventListener('click', () => openUnitModal(''));
+  document.getElementById('btn-open-qr-poster').addEventListener('click', openQrPosterModal);
   document.getElementById('btn-open-add-service').addEventListener('click', openAddServiceModal);
   document.getElementById('btn-open-add-driver').addEventListener('click', openAddDriverModal);
   document.getElementById('btn-open-add-kas').addEventListener('click', openAddKasModal);
